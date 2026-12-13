@@ -22,7 +22,7 @@ st.write(f"Query is {query}")
 
 # Extract a text feature and normalize it
 text = tokenizer([query])
-with torch.no_grad(), torch.cuda.amp.autocast():
+with torch.no_grad(), torch.amp.autocast('cuda'):
     text_feature = model.encode_text(text)  # shape=(1, 512)
     text_feature /= text_feature.norm(dim=-1, keepdim=True)
 
